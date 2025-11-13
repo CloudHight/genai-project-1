@@ -194,6 +194,10 @@ sudo yum upgrade -y
 sudo yum install -y yum-utils
 sudo yum install -y git
 sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+sudo yum install docker-ce -y
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo usermod -aG docker ec2-user
 
 
 Provision infrastructure
@@ -206,7 +210,3 @@ terraform apply -auto-approve
 
 when you are ready to destroy the setup run:
 terraform destroy -auto-approve
-sudo yum install docker-ce -y
-sudo systemctl start docker
-sudo systemctl enable docker
-sudo usermod -aG docker ec2-user
